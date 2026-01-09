@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GeoVisor Supabase (Prototipo)</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Tu CSS -->
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div id="sidebar">
+      <h1>GeoVisor Supabase (Prototipo)</h1>
+      <div class="small muted">Capas desde Supabase (GeoJSON) + creación de “Reportes” (puntos).</div>
+
+      <div class="panel panel-buttons">
+        <button class="btn" id="btnFit">Ajustar vista (capas activas)</button>
+        <button class="btn" id="btnClear">Apagar todas</button>
+      </div>
+
+      <div class="panel">
+        <div class="small muted">Capas</div>
+        <div id="layerList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="small muted" style="margin-bottom:6px;">Crear reporte (capa <b>reportes</b>)</div>
+
+        <div class="panel-buttons">
+          <button class="btn" id="btnAddClick">Agregar reporte con clic</button>
+          <button class="btn" id="btnMyLocation">Usar mi ubicación</button>
+        </div>
+
+        <div class="hint">
+          1) Define el punto (clic o GPS) → 2) llena el formulario → 3) Guardar.
+        </div>
+
+        <div id="formBox">
+          <div class="row">
+            <input id="fTipo" placeholder="TipoReporte (ej: bache, agua, seguridad...)" />
+            <input id="fUsuario" placeholder="UsuarioReporte (tu nombre)" />
+            <textarea id="fObs" placeholder="ObsReporte (mín. 10 caracteres)"></textarea>
+
+            <div class="hint" id="locHint"></div>
+            <div class="err" id="formErr"></div>
+
+            <div class="panel-buttons">
+              <button class="btn" id="btnSave">Guardar reporte</button>
+              <button class="btn" id="btnCancel">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="status"></div>
+
+      <div class="panel small muted">
+        Nota: abre con servidor local (VS Code “Live Server”) para evitar bloqueos por <code>file://</code>.
+      </div>
+    </div>
+
+    <div id="map"></div>
+  </div>
+
+  <!-- Tu JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>

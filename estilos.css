@@ -1,0 +1,105 @@
+html, body { height: 100%; margin: 0; }
+
+#app {
+  height: 100%;
+  display: flex;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+#sidebar {
+  width: 360px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-right: 1px solid #ddd;
+  background: #fafafa;
+  overflow: auto;
+}
+
+#map { flex: 1; }
+
+h1 { font-size: 16px; margin: 0 0 6px; }
+
+.small { font-size: 12px; color: #555; }
+.muted { color: #666; }
+
+.panel {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.panel-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.layer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.btn {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn.on {
+  border-color: #999;
+  background: #f0f0f0;
+}
+
+#status {
+  margin-top: 10px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  color: #333;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.hint { font-size: 11px; color: #666; }
+
+.err {
+  color: #a00000;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+#formBox {
+  margin-top: 10px;
+  display: none; /* se muestra al definir ubicación */
+}
